@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" rx="24" fill="#FFEDD5"/>
+  <circle cx="200" cy="155" r="100" fill="#FED7AA"/>
+  <rect x="130" y="110" width="76" height="58" rx="10" transform="rotate(-12 130 110)" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+  <rect x="195" y="125" width="76" height="58" rx="10" transform="rotate(12 195 125)" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+  <rect x="160" y="158" width="80" height="56" rx="10" transform="rotate(-3 160 158)" fill="#FBBF24" stroke="#B45309" stroke-width="3"/>
+  <circle cx="182" cy="180" r="4" fill="#FEF3C7"/>
+  <circle cx="205" cy="175" r="5" fill="#FEF3C7"/>
+  <circle cx="195" cy="195" r="4" fill="#FEF3C7"/>
+  <circle cx="218" cy="190" r="4" fill="#FEF3C7"/>
+  <text x="200" y="288" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="800" fill="#9A3412">KERIPIK TEMPE</text>
+</svg>

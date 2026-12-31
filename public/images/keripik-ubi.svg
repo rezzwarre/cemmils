@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <rect width="400" height="320" rx="24" fill="#F3E8FF"/>
+  <circle cx="200" cy="155" r="100" fill="#E9D5FF"/>
+  <ellipse cx="165" cy="145" rx="45" ry="32" transform="rotate(-15 165 145)" fill="#A855F7" stroke="#7E22CE" stroke-width="3"/>
+  <ellipse cx="235" cy="150" rx="42" ry="30" transform="rotate(18 235 150)" fill="#9333EA" stroke="#6B21A8" stroke-width="3"/>
+  <ellipse cx="195" cy="188" rx="48" ry="28" transform="rotate(-8 195 188)" fill="#C084FC" stroke="#7E22CE" stroke-width="3"/>
+  <circle cx="160" cy="142" r="4" fill="#581C87" opacity="0.4"/>
+  <circle cx="230" cy="152" r="4" fill="#581C87" opacity="0.4"/>
+  <text x="200" y="288" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="800" fill="#6B21A8">KERIPIK UBI</text>
+</svg>
