@@ -3,121 +3,119 @@
 @section('title', 'Checkout — Cemmils')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 pt-8">
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-6">Checkout Pesanan</h1>
+<section class="py-5">
+    <div class="container">
+        <span class="slbl">Selesaikan Pesanan</span>
+        <h1 class="h2 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Checkout Pesanan</h1>
 
-    <form method="POST" action="{{ route('checkout.store') }}" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        @csrf
-        <div class="lg:col-span-2 space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 space-y-4">
-                <h2 class="font-bold text-lg text-stone-900">1. Data Penerima</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form method="POST" action="{{ route('checkout.store') }}" class="row g-4">
+            @csrf
+            <div class="col-lg-8 d-flex flex-column gap-4">
+                <div class="cemmils-card p-4">
+                    <h5 class="fw-bold mb-3">1. Data Penerima</h5>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="recipient_name" class="flbl">Nama Penerima</label>
+                            <input id="recipient_name" type="text" name="recipient_name" value="{{ old('recipient_name', auth()->user()->name) }}" required class="fctrl">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="recipient_phone" class="flbl">Nomor HP (WhatsApp)</label>
+                            <input id="recipient_phone" type="text" name="recipient_phone" value="{{ old('recipient_phone', auth()->user()->phone) }}" required class="fctrl">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cemmils-card p-4">
+                    <h5 class="fw-bold mb-3">2. Cara Terima Pesanan</h5>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <input type="radio" class="btn-check delivery-radio" name="delivery_method" id="del-delivery" value="delivery"
+                                   {{ old('delivery_method', 'delivery') === 'delivery' ? 'checked' : '' }}>
+                            <label class="btn btn-outline-danger w-100 text-start p-3 rounded-3" for="del-delivery">
+                                <div class="fw-bold">Diantar (Wilayah Terdekat)</div>
+                                <small>Ongkir flat Rp {{ number_format($shippingFee, 0, ',', '.') }}</small>
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="radio" class="btn-check delivery-radio" name="delivery_method" id="del-pickup" value="pickup"
+                                   {{ old('delivery_method') === 'pickup' ? 'checked' : '' }}>
+                            <label class="btn btn-outline-danger w-100 text-start p-3 rounded-3" for="del-pickup">
+                                <div class="fw-bold">Ambil di Tempat</div>
+                                <small class="text-success fw-semibold">Gratis Ongkir</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="address-box">
+                        <label for="shipping_address" class="flbl">Alamat Pengiriman Lengkap</label>
+                        <textarea id="shipping_address" name="shipping_address" rows="3" placeholder="Nama jalan, nomor rumah, patokan terdekat..." class="fctrl">{{ old('shipping_address') }}</textarea>
+                    </div>
+
+                    <div id="pickup-info" class="alert alert-warning rounded-3 small d-none mb-0">
+                        <strong>Alamat Pengambilan:</strong> {{ $storeAddress }}
+                    </div>
+                </div>
+
+                <div class="cemmils-card p-4">
+                    <h5 class="fw-bold mb-3">3. Metode Pembayaran</h5>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <input type="radio" class="btn-check" name="payment_method" id="pay-transfer" value="transfer"
+                                   {{ old('payment_method', 'transfer') === 'transfer' ? 'checked' : '' }}>
+                            <label class="btn btn-outline-danger w-100 text-start p-3 rounded-3" for="pay-transfer">
+                                <div class="fw-bold">Transfer Bank / E-Wallet</div>
+                                <small>Unggah bukti bayar maks. 24 jam</small>
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="radio" class="btn-check" name="payment_method" id="pay-cod" value="cod"
+                                   {{ old('payment_method') === 'cod' ? 'checked' : '' }}>
+                            <label class="btn btn-outline-danger w-100 text-start p-3 rounded-3" for="pay-cod">
+                                <div class="fw-bold">COD / Bayar di Tempat</div>
+                                <small>Bayar saat menerima atau mengambil</small>
+                            </label>
+                        </div>
+                    </div>
+
                     <div>
-                        <label for="recipient_name" class="block text-sm font-semibold text-stone-700 mb-1">Nama Penerima</label>
-                        <input id="recipient_name" type="text" name="recipient_name" value="{{ old('recipient_name', auth()->user()->name) }}" required
-                               class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    </div>
-                    <div>
-                        <label for="recipient_phone" class="block text-sm font-semibold text-stone-700 mb-1">Nomor HP (WhatsApp)</label>
-                        <input id="recipient_phone" type="text" name="recipient_phone" value="{{ old('recipient_phone', auth()->user()->phone) }}" required
-                               class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <label for="note" class="flbl">Catatan Pesanan (Opsional)</label>
+                        <input id="note" type="text" name="note" value="{{ old('note') }}" placeholder="Misal: titip di satpam atau level pedas" class="fctrl">
                     </div>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 space-y-4">
-                <h2 class="font-bold text-lg text-stone-900">2. Cara Terima Pesanan</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="cursor-pointer">
-                        <input type="radio" name="delivery_method" value="delivery" class="peer sr-only delivery-radio"
-                               {{ old('delivery_method', 'delivery') === 'delivery' ? 'checked' : '' }}>
-                        <div class="p-4 rounded-xl border border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition">
-                            <div class="font-bold text-sm text-stone-900">Diantar (Wilayah Terdekat)</div>
-                            <div class="text-xs text-stone-500 mt-1">Ongkir flat Rp {{ number_format($shippingFee, 0, ',', '.') }}</div>
-                        </div>
-                    </label>
-                    <label class="cursor-pointer">
-                        <input type="radio" name="delivery_method" value="pickup" class="peer sr-only delivery-radio"
-                               {{ old('delivery_method') === 'pickup' ? 'checked' : '' }}>
-                        <div class="p-4 rounded-xl border border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition">
-                            <div class="font-bold text-sm text-stone-900">Ambil di Tempat</div>
-                            <div class="text-xs text-emerald-700 font-semibold mt-1">Gratis Ongkir</div>
-                        </div>
-                    </label>
-                </div>
-
-                <div id="address-box">
-                    <label for="shipping_address" class="block text-sm font-semibold text-stone-700 mb-1">Alamat Pengiriman Lengkap</label>
-                    <textarea id="shipping_address" name="shipping_address" rows="3"
-                              placeholder="Nama jalan, nomor rumah, patokan terdekat..."
-                              class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">{{ old('shipping_address') }}</textarea>
-                </div>
-
-                <div id="pickup-info" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                    <strong>Alamat Pengambilan:</strong> {{ $storeAddress }}
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 space-y-4">
-                <h2 class="font-bold text-lg text-stone-900">3. Metode Pembayaran</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="cursor-pointer">
-                        <input type="radio" name="payment_method" value="transfer" class="peer sr-only"
-                               {{ old('payment_method', 'transfer') === 'transfer' ? 'checked' : '' }}>
-                        <div class="p-4 rounded-xl border border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition">
-                            <div class="font-bold text-sm text-stone-900">Transfer Bank / E-Wallet</div>
-                            <div class="text-xs text-stone-500 mt-1">Unggah bukti bayar maks. 24 jam</div>
-                        </div>
-                    </label>
-                    <label class="cursor-pointer">
-                        <input type="radio" name="payment_method" value="cod" class="peer sr-only"
-                               {{ old('payment_method') === 'cod' ? 'checked' : '' }}>
-                        <div class="p-4 rounded-xl border border-stone-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition">
-                            <div class="font-bold text-sm text-stone-900">COD / Bayar di Tempat</div>
-                            <div class="text-xs text-stone-500 mt-1">Bayar saat menerima atau mengambil</div>
-                        </div>
-                    </label>
-                </div>
-
-                <div>
-                    <label for="note" class="block text-sm font-semibold text-stone-700 mb-1">Catatan Pesanan (Opsional)</label>
-                    <input id="note" type="text" name="note" value="{{ old('note') }}" placeholder="Misal: titip di satpam atau level pedas"
-                           class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-stone-200 p-5 h-fit space-y-4">
-            <h2 class="font-extrabold text-lg text-stone-900">Ringkasan Pesanan</h2>
-            <div class="space-y-2.5 text-sm border-b border-stone-100 pb-4">
-                @foreach ($items as $item)
-                    <div class="flex justify-between gap-2">
-                        <span class="text-stone-600">{{ $item['product']->name }} ({{ $item['variant']->label }}) &times; {{ $item['quantity'] }}</span>
-                        <span class="font-semibold text-stone-900 shrink-0">Rp {{ number_format($item['line_total'], 0, ',', '.') }}</span>
+            <div class="col-lg-4">
+                <div class="cemmils-card p-4">
+                    <h5 class="fw-bold mb-3">Ringkasan Pesanan</h5>
+                    <div class="border-bottom pb-3 mb-3 d-flex flex-column gap-2 small">
+                        @foreach ($items as $item)
+                            <div class="d-flex justify-content-between gap-2">
+                                <span class="text-muted">{{ $item['product']->name }} ({{ $item['variant']->label }}) &times; {{ $item['quantity'] }}</span>
+                                <span class="fw-semibold text-nowrap">Rp {{ number_format($item['line_total'], 0, ',', '.') }}</span>
+                            </div>
+                        @endforeach
                     </div>
-                @endforeach
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-semibold">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-3">
+                        <span class="text-muted">Ongkir</span>
+                        <span id="summary-shipping" class="fw-semibold">Rp {{ number_format($shippingFee, 0, ',', '.') }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3 mb-4">
+                        <span>Total Bayar</span>
+                        <span id="summary-total" style="color:var(--primary);">Rp {{ number_format($subtotal + $shippingFee, 0, ',', '.') }}</span>
+                    </div>
+                    <button type="submit" class="btn-red border-0 w-100 justify-content-center">Buat Pesanan Sekarang</button>
+                </div>
             </div>
-            <div class="space-y-2 text-sm">
-                <div class="flex justify-between">
-                    <span class="text-stone-500">Subtotal</span>
-                    <span class="font-semibold">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-stone-500">Ongkir</span>
-                    <span id="summary-shipping" class="font-semibold">Rp {{ number_format($shippingFee, 0, ',', '.') }}</span>
-                </div>
-                <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-stone-100">
-                    <span>Total Bayar</span>
-                    <span id="summary-total" class="text-amber-600">Rp {{ number_format($subtotal + $shippingFee, 0, ',', '.') }}</span>
-                </div>
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition shadow-sm">
-                Buat Pesanan Sekarang
-            </button>
-        </div>
-    </form>
-</div>
+        </form>
+    </div>
+</section>
+@endsection
 
+@push('scripts')
 <script>
 const subtotal = {{ $subtotal }};
 const shippingRate = {{ $shippingFee }};
@@ -129,8 +127,8 @@ const summaryTotal = document.getElementById('summary-total');
 function syncDeliveryUI() {
     const selected = document.querySelector('.delivery-radio:checked')?.value || 'delivery';
     const isPickup = selected === 'pickup';
-    addressBox.classList.toggle('hidden', isPickup);
-    pickupInfo.classList.toggle('hidden', !isPickup);
+    addressBox.classList.toggle('d-none', isPickup);
+    pickupInfo.classList.toggle('d-none', !isPickup);
     const fee = isPickup ? 0 : shippingRate;
     summaryShipping.textContent = fee === 0 ? 'Gratis' : 'Rp ' + fee.toLocaleString('id-ID');
     summaryTotal.textContent = 'Rp ' + (subtotal + fee).toLocaleString('id-ID');
@@ -139,4 +137,4 @@ function syncDeliveryUI() {
 document.querySelectorAll('.delivery-radio').forEach((r) => r.addEventListener('change', syncDeliveryUI));
 syncDeliveryUI();
 </script>
-@endsection
+@endpush

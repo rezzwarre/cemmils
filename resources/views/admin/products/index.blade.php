@@ -3,68 +3,70 @@
 @section('title', 'Kelola Produk — Admin Cemmils')
 
 @section('content')
-<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div class="page-header">
     <div>
-        <h1 class="text-2xl font-extrabold text-stone-900">Kelola Produk</h1>
-        <p class="text-sm text-stone-500">Tambah, ubah, atau sembunyikan produk dan stok varian.</p>
+        <h1 class="page-title">Kelola Produk</h1>
+        <p class="page-subtitle">Tambah, ubah, atau sembunyikan produk dan stok varian.</p>
     </div>
-    <a href="{{ route('admin.products.create') }}" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
-        + Tambah Produk
+    <a href="{{ route('admin.products.create') }}" class="btn btn-dark">
+        <i class="bi bi-plus-lg me-1"></i> Tambah Produk
     </a>
 </div>
 
-<div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
-            <thead class="bg-stone-50 text-xs text-stone-500 border-b border-stone-200">
-                <tr>
-                    <th class="px-4 py-3">Produk</th>
-                    <th class="px-4 py-3">Kategori</th>
-                    <th class="px-4 py-3">Varian &amp; Stok</th>
-                    <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3 text-right">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-stone-100">
-                @foreach ($products as $product)
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
                     <tr>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center gap-3">
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-12 h-12 rounded-xl object-cover bg-amber-50 shrink-0">
-                                <div>
-                                    <div class="font-bold text-stone-900">{{ $product->name }}</div>
-                                    @if ($product->is_featured)
-                                        <span class="text-[11px] font-semibold text-amber-700">Unggulan</span>
-                                    @endif
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3 text-stone-600">{{ $product->category->name }}</td>
-                        <td class="px-4 py-3">
-                            <span class="font-semibold">{{ $product->variants->count() }} varian</span>
-                            <span class="text-xs text-stone-500 block">Total stok: {{ $product->variants->sum('stock') }}</span>
-                        </td>
-                        <td class="px-4 py-3">
-                            @if ($product->is_active)
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Tampil</span>
-                            @else
-                                <span class="px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700 text-xs font-bold">Disembunyikan</span>
-                            @endif
-                        </td>
-                        <td class="px-4 py-3 text-right space-x-2">
-                            <a href="{{ route('admin.products.edit', $product) }}" class="inline-block px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold">Edit &amp; Varian</a>
-                            <form method="POST" action="{{ route('admin.products.toggle', $product) }}" class="inline">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold hover:bg-stone-50">
-                                    {{ $product->is_active ? 'Sembunyikan' : 'Tampilkan' }}
-                                </button>
-                            </form>
-                        </td>
+                        <th class="ps-4">Produk</th>
+                        <th>Kategori</th>
+                        <th>Varian &amp; Stok</th>
+                        <th>Status</th>
+                        <th class="pe-4 text-end">Aksi</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($products as $product)
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="rounded-3 object-fit-cover" style="width:48px;height:48px;">
+                                    <div>
+                                        <div class="fw-bold">{{ $product->name }}</div>
+                                        @if ($product->is_featured)
+                                            <span class="badge bg-warning-subtle text-dark">Unggulan</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ $product->category->name }}</td>
+                            <td>
+                                <div class="fw-semibold">{{ $product->variants->count() }} varian</div>
+                                <small class="text-muted">Total stok: {{ $product->variants->sum('stock') }}</small>
+                            </td>
+                            <td>
+                                @if ($product->is_active)
+                                    <span class="badge bg-success-subtle text-success">Tampil</span>
+                                @else
+                                    <span class="badge bg-secondary-subtle text-secondary">Disembunyikan</span>
+                                @endif
+                            </td>
+                            <td class="pe-4 text-end">
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-dark">Edit &amp; Varian</a>
+                                <form method="POST" action="{{ route('admin.products.toggle', $product) }}" class="d-inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                        {{ $product->is_active ? 'Sembunyikan' : 'Tampilkan' }}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

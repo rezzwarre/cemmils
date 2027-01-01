@@ -3,66 +3,70 @@
 @section('title', 'Keranjang Belanja — Cemmils')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 pt-8">
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-6">Keranjang Belanja</h1>
+<section class="py-5">
+    <div class="container">
+        <span class="slbl">Belanjaan Kamu</span>
+        <h1 class="h2 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Keranjang Belanja</h1>
 
-    @if (empty($items))
-        <div class="bg-white rounded-3xl border border-stone-200 p-10 text-center">
-            <p class="font-bold text-stone-800 text-lg">Keranjang kamu masih kosong</p>
-            <p class="text-sm text-stone-500 mt-1">Yuk pilih jajanan Cemmils favoritmu dulu!</p>
-            <a href="{{ route('home') }}#katalog" class="inline-block mt-5 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
-                Lihat Katalog
-            </a>
-        </div>
-    @else
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 space-y-3">
-                @foreach ($items as $item)
-                    <div class="bg-white rounded-2xl border border-stone-200 p-4 flex items-center gap-4">
-                        <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->name }}" class="w-20 h-20 rounded-xl object-cover bg-amber-50 shrink-0">
-                        <div class="flex-1 min-w-0">
-                            <a href="{{ route('products.show', $item['product']->slug) }}" class="font-bold text-stone-900 hover:text-amber-600 line-clamp-1">
-                                {{ $item['product']->name }}
-                            </a>
-                            <p class="text-xs text-stone-500 mt-0.5">{{ $item['variant']->label }} &bull; Rp {{ number_format($item['variant']->price, 0, ',', '.') }}</p>
-                            <div class="flex items-center gap-3 mt-3">
-                                <form method="POST" action="{{ route('cart.update', $item['variant']->id) }}" class="flex items-center gap-2">
-                                    @csrf
-                                    @method('PATCH')
-                                    <input type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="{{ $item['variant']->stock }}"
-                                           class="w-16 px-2.5 py-1.5 rounded-lg border border-stone-300 text-center text-sm font-bold">
-                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">
-                                        Ubah
-                                    </button>
-                                </form>
-                                <form method="POST" action="{{ route('cart.remove', $item['variant']->id) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
-                                </form>
+        @if (empty($items))
+            <div class="cemmils-card p-5 text-center">
+                <i class="fas fa-shopping-bag fs-1 text-muted mb-3 d-block"></i>
+                <h5 class="fw-bold">Keranjang kamu masih kosong</h5>
+                <p class="text-muted small mb-4">Yuk pilih jajanan Cemmils favoritmu dulu!</p>
+                <a href="{{ route('home') }}#menu" class="btn-red text-decoration-none">Lihat Katalog</a>
+            </div>
+        @else
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="d-flex flex-column gap-3">
+                        @foreach ($items as $item)
+                            <div class="cemmils-card p-3 p-sm-4 d-flex align-items-center gap-3">
+                                <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->name }}"
+                                     class="rounded-3 object-fit-cover flex-shrink-0" style="width:82px;height:82px;">
+                                <div class="flex-grow-1 min-w-0">
+                                    <a href="{{ route('products.show', $item['product']->slug) }}" class="fw-bold text-dark text-decoration-none d-block text-truncate">
+                                        {{ $item['product']->name }}
+                                    </a>
+                                    <small class="text-muted d-block">{{ $item['variant']->label }} &bull; Rp {{ number_format($item['variant']->price, 0, ',', '.') }}</small>
+
+                                    <div class="d-flex align-items-center gap-3 mt-2">
+                                        <form method="POST" action="{{ route('cart.update', $item['variant']->id) }}" class="d-flex align-items-center gap-2">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="{{ $item['variant']->stock }}"
+                                                   class="form-control form-control-sm text-center fw-bold" style="width:68px;">
+                                            <button type="submit" class="btn btn-sm btn-outline-dark rounded-pill px-3">Ubah</button>
+                                        </form>
+                                        <form method="POST" action="{{ route('cart.remove', $item['variant']->id) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none p-0 fw-semibold">Hapus</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div class="text-end fw-bold" style="color:var(--primary);">
+                                    Rp {{ number_format($item['line_total'], 0, ',', '.') }}
+                                </div>
                             </div>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span class="font-extrabold text-stone-900 text-sm sm:text-base">
-                                Rp {{ number_format($item['line_total'], 0, ',', '.') }}
-                            </span>
-                        </div>
+                        @endforeach
                     </div>
-                @endforeach
-            </div>
-
-            <div class="bg-white rounded-2xl border border-stone-200 p-5 h-fit space-y-4">
-                <h2 class="font-extrabold text-lg text-stone-900">Ringkasan</h2>
-                <div class="flex items-center justify-between text-sm">
-                    <span class="text-stone-500">Subtotal Produk</span>
-                    <span class="font-bold text-stone-900">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
                 </div>
-                <p class="text-xs text-stone-500">Ongkir dihitung saat checkout (gratis jika ambil di tempat).</p>
-                <a href="{{ route('checkout.show') }}" class="block w-full text-center py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition shadow-sm">
-                    Lanjut ke Checkout
-                </a>
+
+                <div class="col-lg-4">
+                    <div class="cemmils-card p-4">
+                        <h5 class="fw-bold mb-3">Ringkasan</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal Produk</span>
+                            <span class="fw-bold">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                        </div>
+                        <p class="small text-muted mb-4">Ongkir dihitung saat checkout (gratis jika ambil di tempat).</p>
+                        <a href="{{ route('checkout.show') }}" class="btn-red w-100 justify-content-center text-decoration-none">
+                            Lanjut ke Checkout
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div>
-    @endif
-</div>
+        @endif
+    </div>
+</section>
 @endsection

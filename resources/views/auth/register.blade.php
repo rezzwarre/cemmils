@@ -3,53 +3,49 @@
 @section('title', 'Daftar Pelanggan — Cemmils')
 
 @section('content')
-<div class="max-w-md mx-auto px-4 pt-10">
-    <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
-        <h1 class="text-2xl font-extrabold text-stone-900">Daftar Akun Cemmils</h1>
-        <p class="text-sm text-stone-500 mt-1">Buat akun pelanggan untuk mulai pesan dan pantau status pesanan.</p>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="cemmils-card p-4 p-sm-5">
+                    <span class="slbl">Pelanggan Baru</span>
+                    <h1 class="h3 fw-bold mb-1" style="font-family: 'Playfair Display', serif;">Daftar Akun Cemmils</h1>
+                    <p class="text-muted small mb-4">Buat akun pelanggan untuk mulai pesan dan pantau status pesanan.</p>
 
-        <form method="POST" action="{{ route('register') }}" class="mt-6 space-y-4">
-            @csrf
-            <div>
-                <label for="name" class="block text-sm font-semibold text-stone-700 mb-1">Nama Lengkap</label>
-                <input id="name" type="text" name="name" value="{{ old('name') }}" required
-                       class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <form method="POST" action="{{ route('register') }}">
+                        @csrf
+                        <div class="mb-3">
+                            <label for="name" class="flbl">Nama Lengkap</label>
+                            <input id="name" type="text" name="name" value="{{ old('name') }}" required class="fctrl">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="flbl">Email</label>
+                            <input id="email" type="email" name="email" value="{{ old('email') }}" required class="fctrl">
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="flbl">Nomor HP (WhatsApp)</label>
+                            <input id="phone" type="text" name="phone" value="{{ old('phone') }}" required placeholder="081234567890" class="fctrl">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="flbl">Kata Sandi</label>
+                            <input id="password" type="password" name="password" required minlength="8" class="fctrl">
+                            <small class="text-muted">Minimal 8 karakter.</small>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password_confirmation" class="flbl">Ulangi Kata Sandi</label>
+                            <input id="password_confirmation" type="password" name="password_confirmation" required class="fctrl">
+                        </div>
+
+                        <button type="submit" class="btn-red border-0 w-100 justify-content-center">Daftar Sekarang</button>
+                    </form>
+
+                    <p class="text-center small text-muted mt-4 mb-0">
+                        Sudah punya akun?
+                        <a href="{{ route('login') }}" class="fw-bold text-decoration-none" style="color:var(--primary);">Masuk di sini</a>
+                    </p>
+                </div>
             </div>
-
-            <div>
-                <label for="email" class="block text-sm font-semibold text-stone-700 mb-1">Email</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required
-                       class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-            </div>
-
-            <div>
-                <label for="phone" class="block text-sm font-semibold text-stone-700 mb-1">Nomor HP (WhatsApp)</label>
-                <input id="phone" type="text" name="phone" value="{{ old('phone') }}" required placeholder="081234567890"
-                       class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-            </div>
-
-            <div>
-                <label for="password" class="block text-sm font-semibold text-stone-700 mb-1">Kata Sandi</label>
-                <input id="password" type="password" name="password" required minlength="8"
-                       class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                <span class="text-[11px] text-stone-400">Minimal 8 karakter.</span>
-            </div>
-
-            <div>
-                <label for="password_confirmation" class="block text-sm font-semibold text-stone-700 mb-1">Ulangi Kata Sandi</label>
-                <input id="password_confirmation" type="password" name="password_confirmation" required
-                       class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition shadow-sm">
-                Daftar Sekarang
-            </button>
-        </form>
-
-        <p class="text-center text-sm text-stone-500 mt-6">
-            Sudah punya akun?
-            <a href="{{ route('login') }}" class="font-bold text-amber-700 hover:underline">Masuk di sini</a>
-        </p>
+        </div>
     </div>
-</div>
+</section>
 @endsection

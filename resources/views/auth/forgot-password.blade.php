@@ -3,23 +3,25 @@
 @section('title', 'Lupa Kata Sandi — Cemmils')
 
 @section('content')
-<div class="max-w-md mx-auto px-4 pt-10">
-    <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
-        <h1 class="text-2xl font-extrabold text-stone-900">Lupa Kata Sandi</h1>
-        <p class="text-sm text-stone-500 mt-1">Masukkan email terdaftar untuk menerima tautan atur ulang kata sandi.</p>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="cemmils-card p-4 p-sm-5">
+                    <h1 class="h3 fw-bold mb-1" style="font-family: 'Playfair Display', serif;">Lupa Kata Sandi</h1>
+                    <p class="text-muted small mb-4">Masukkan email terdaftar untuk menerima tautan atur ulang kata sandi.</p>
 
-        <form method="POST" action="{{ route('password.email') }}" class="mt-6 space-y-4">
-            @csrf
-            <div>
-                <label for="email" class="block text-sm font-semibold text-stone-700 mb-1">Email</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required
-                       class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <form method="POST" action="{{ route('password.email') }}">
+                        @csrf
+                        <div class="mb-4">
+                            <label for="email" class="flbl">Email</label>
+                            <input id="email" type="email" name="email" value="{{ old('email') }}" required class="fctrl">
+                        </div>
+                        <button type="submit" class="btn-red border-0 w-100 justify-content-center">Kirim Tautan Reset</button>
+                    </form>
+                </div>
             </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition shadow-sm">
-                Kirim Tautan Reset
-            </button>
-        </form>
+        </div>
     </div>
-</div>
+</section>
 @endsection

@@ -3,13 +3,13 @@
 @section('title', 'Dashboard Admin — Cemmils')
 
 @section('content')
-<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div class="page-header">
     <div>
-        <h1 class="text-2xl font-extrabold text-stone-900">Dashboard &amp; Laporan Penjualan</h1>
-        <p class="text-sm text-stone-500">Ringkasan operasional toko Cemmils.</p>
+        <h1 class="page-title">Dashboard &amp; Laporan Penjualan</h1>
+        <p class="page-subtitle">Pantau pesanan masuk, verifikasi bukti transfer, dan ringkasan penjualan Cemmils.</p>
     </div>
-    <form method="GET" action="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
-        <select name="period" onchange="this.form.submit()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold">
+    <form method="GET" action="{{ route('admin.dashboard') }}">
+        <select name="period" onchange="this.form.submit()" class="form-select">
             <option value="today" {{ $period === 'today' ? 'selected' : '' }}>Hari Ini</option>
             <option value="week" {{ $period === 'week' ? 'selected' : '' }}>7 Hari Terakhir</option>
             <option value="month" {{ $period === 'month' ? 'selected' : '' }}>Bulan Ini</option>
@@ -18,75 +18,115 @@
     </form>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="bg-white rounded-2xl border border-stone-200 p-5">
-        <span class="text-xs font-semibold text-stone-500">Perlu Konfirmasi</span>
-        <div class="text-3xl font-extrabold text-sky-600 mt-1">{{ $pendingConfirmationCount }}</div>
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card alert-green-card h-100">
+            <div class="position-relative z-index-2">
+                <span class="alert-green-badge">Penjualan Selesai</span>
+                <div class="alert-green-date">{{ $completedOrdersCount }} pesanan selesai</div>
+                <div class="alert-green-text">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</div>
+            </div>
+            <a href="{{ route('admin.orders.index', ['status' => \App\Models\Order::STATUS_COMPLETED]) }}" class="alert-green-link z-index-2">
+                <span>Lihat Pesanan Selesai</span>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <svg class="alert-green-bg-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(50,50)">
+                    <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />
+                    <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />
+                    <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />
+                </g>
+            </svg>
+        </div>
     </div>
-    <div class="bg-white rounded-2xl border border-stone-200 p-5">
-        <span class="text-xs font-semibold text-stone-500">Sedang Diproses</span>
-        <div class="text-3xl font-extrabold text-blue-600 mt-1">{{ $processingCount }}</div>
+
+    <div class="col-md-4">
+        <div class="card card-stat h-100">
+            <div class="card-header">
+                <span class="stat-label">Perlu Konfirmasi</span>
+                <i class="bi bi-hourglass-split text-warning fs-5"></i>
+            </div>
+            <div class="stat-value">{{ $pendingConfirmationCount }}</div>
+            <div class="mt-2">
+                <a href="{{ route('admin.orders.index', ['status' => \App\Models\Order::STATUS_AWAITING_CONFIRMATION]) }}" class="small fw-semibold text-decoration-none">
+                    Periksa Bukti / COD &rarr;
+                </a>
+            </div>
+        </div>
     </div>
-    <div class="bg-white rounded-2xl border border-stone-200 p-5">
-        <span class="text-xs font-semibold text-stone-500">Penjualan Selesai ({{ $completedOrdersCount }} order)</span>
-        <div class="text-2xl font-extrabold text-emerald-600 mt-1">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</div>
-    </div>
-    <div class="bg-white rounded-2xl border border-stone-200 p-5">
-        <span class="text-xs font-semibold text-stone-500">Produk Aktif</span>
-        <div class="text-3xl font-extrabold text-amber-600 mt-1">{{ $activeProductsCount }}</div>
+
+    <div class="col-md-4">
+        <div class="card card-stat h-100">
+            <div class="card-header">
+                <span class="stat-label">Sedang Diproses &amp; Produk Aktif</span>
+                <i class="bi bi-box-seam text-success fs-5"></i>
+            </div>
+            <div class="stat-value">{{ $processingCount }} <span class="fs-6 text-muted fw-normal">diproses</span></div>
+            <div class="small text-muted mt-2">{{ $activeProductsCount }} produk aktif di katalog</div>
+        </div>
     </div>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <div class="bg-white rounded-2xl border border-stone-200 p-5">
-        <h2 class="font-extrabold text-base text-stone-900 mb-4">Produk Terlaris (Pesanan Selesai)</h2>
-        @if ($topProducts->isEmpty())
-            <p class="text-sm text-stone-400">Belum ada penjualan selesai pada periode ini.</p>
-        @else
-            <ul class="space-y-3 text-sm">
-                @foreach ($topProducts as $item)
-                    <li class="flex items-center justify-between border-b border-stone-100 pb-2">
-                        <div>
-                            <div class="font-bold text-stone-800">{{ $item->product_name }}</div>
-                            <div class="text-xs text-stone-500">{{ $item->total_qty }} pcs terjual</div>
-                        </div>
-                        <span class="font-bold text-emerald-700">Rp {{ number_format($item->total_sales, 0, ',', '.') }}</span>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-transparent border-bottom py-3">
+                <h5 class="mb-0 fw-bold">Produk Terlaris</h5>
+            </div>
+            <div class="card-body">
+                @if ($topProducts->isEmpty())
+                    <p class="text-muted small mb-0">Belum ada penjualan selesai pada periode ini.</p>
+                @else
+                    <ul class="list-group list-group-flush">
+                        @foreach ($topProducts as $item)
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-semibold">{{ $item->product_name }}</div>
+                                    <small class="text-muted">{{ $item->total_qty }} pcs terjual</small>
+                                </div>
+                                <span class="fw-bold text-success">Rp {{ number_format($item->total_sales, 0, ',', '.') }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        </div>
     </div>
 
-    <div class="lg:col-span-2 bg-white rounded-2xl border border-stone-200 p-5">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-extrabold text-base text-stone-900">Pesanan Terbaru</h2>
-            <a href="{{ route('admin.orders.index') }}" class="text-xs font-bold text-amber-700 hover:underline">Lihat Semua &rarr;</a>
-        </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-                <thead class="text-xs text-stone-500 border-b border-stone-200">
-                    <tr>
-                        <th class="py-2">No. Pesanan</th>
-                        <th class="py-2">Pelanggan</th>
-                        <th class="py-2">Total</th>
-                        <th class="py-2">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-100">
-                    @foreach ($recentOrders as $order)
-                        <tr>
-                            <td class="py-2.5 font-bold">
-                                <a href="{{ route('admin.orders.show', $order) }}" class="text-amber-700 hover:underline">{{ $order->order_number }}</a>
-                            </td>
-                            <td class="py-2.5">{{ $order->recipient_name }}</td>
-                            <td class="py-2.5 font-semibold">Rp {{ number_format($order->total, 0, ',', '.') }}</td>
-                            <td class="py-2.5">
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $order->status_badge_class }}">{{ $order->status_label }}</span>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header bg-transparent border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Pesanan Terbaru</h5>
+                <a href="{{ route('admin.orders.index') }}" class="btn btn-sm btn-outline-dark">Lihat Semua</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">No. Pesanan</th>
+                                <th>Pelanggan</th>
+                                <th>Total</th>
+                                <th class="pe-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($recentOrders as $order)
+                                <tr>
+                                    <td class="ps-4 fw-semibold">
+                                        <a href="{{ route('admin.orders.show', $order) }}" class="text-decoration-none">{{ $order->order_number }}</a>
+                                    </td>
+                                    <td>{{ $order->recipient_name }}</td>
+                                    <td class="fw-semibold">Rp {{ number_format($order->total, 0, ',', '.') }}</td>
+                                    <td class="pe-4">
+                                        <span class="badge bg-light text-dark border">{{ $order->status_label }}</span>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
